@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackjack</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="header-title">♠ BLACKJACK ♥</div>
+    <div class="header-stats">
+      <span id="stat-hands">Hands: 0</span>
+      <span id="stat-edge">Edge: —</span>
+      <span id="stat-acc">Accuracy: —</span>
+      <button class="btn-new" onclick="newGame()">New Game</button>
+    </div>
+  </header>
+
+  <!-- ── Main layout ── -->
+  <div class="layout">
+
+    <!-- ── Game area ── -->
+    <div class="game-area">
+
+      <!-- Table felt -->
+      <div class="table-felt">
+
+        <div class="dealer-section">
+          <div class="area-label">DEALER <span id="dealer-total" class="total-badge"></span></div>
+          <div id="dealer-cards" class="hand-row"></div>
+        </div>
+
+        <div class="center-line"></div>
+
+        <div class="player-section">
+          <div class="area-label">PLAYER</div>
+          <div id="player-area" class="player-hands-row"></div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+
+        <div class="msg-row">
+          <div id="message" class="message">Welcome! Place a bet and deal.</div>
+          <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div class="bet-row">
+          <span class="ctrl-label">BET:</span>
+          <button class="chip chip-red"  onclick="setBet(10)">$10</button>
+          <button class="chip chip-blue" onclick="setBet(25)">$25</button>
+          <button class="chip chip-gold" onclick="setBet(50)">$50</button>
+          <span id="bet-display" class="bet-display">$10</span>
+          <span class="bankroll-sep">|</span>
+          <span class="ctrl-label">BANKROLL:</span>
+          <span id="bankroll" class="bankroll">$1,000</span>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-deal"  class="btn btn-deal"   onclick="deal()">DEAL</button>
+          <button id="btn-H"     class="btn btn-action" onclick="act('H')">HIT</button>
+          <button id="btn-S"     class="btn btn-action" onclick="act('S')">STAND</button>
+          <button id="btn-D"     class="btn btn-action" onclick="act('D')">DOUBLE</button>
+          <button id="btn-P"     class="btn btn-action" onclick="act('P')">SPLIT</button>
+          <button id="btn-R"     class="btn btn-action" onclick="act('R')">SURRENDER</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Side panel ── -->
+    <div class="side-panel">
+
+      <!-- Count box -->
+      <div class="count-box">
+        <div class="panel-title">HI-LO COUNT</div>
+        <div class="count-row">
+          <span class="count-label">Running</span>
+          <span id="rc" class="count-val">+0</span>
+        </div>
+        <div class="count-row">
+          <span class="count-label">True</span>
+          <span id="tc" class="count-val">+0.0</span>
+        </div>
+        <div class="count-divider"></div>
+        <div class="deck-row">
+          <span class="deck-label">Decks left:</span>
+          <span id="decks-left">6.0</span>
+        </div>
+        <div class="shoe-bar-wrap">
+          <div id="shoe-bar" class="shoe-bar" style="width:100%"></div>
+        </div>
+        <div class="deck-row">
+          <span class="deck-label">Cards left:</span>
+          <span id="cards-left">312</span>
+        </div>
+      </div>
+
+      <!-- History box -->
+      <div class="history-box">
+        <div class="panel-title">
+          DECISIONS
+          <span id="acc-badge" class="acc-badge">—</span>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/game.js"></script>
+</body>
+</html>
